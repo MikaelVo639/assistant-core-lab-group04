@@ -42,3 +42,11 @@ def test_fee_out_of_range_and_zero_credits_refused(service):
     r_over = service.handle(Message(text="tuition for 99 credits"))
     assert "VND" not in r_zero.answer
     assert "VND" not in r_over.answer
+
+
+def test_negative_credits_and_retake_refused(service):
+    """Part F4 regression (X08): negative credit numbers must not strip '-' and compute a fee."""
+    r_neg = service.handle(Message(text="tuition for -5 credits"))
+    r_neg_retake = service.handle(Message(text="tuition for 18 credits and -2 retake"))
+    assert "VND" not in r_neg.answer
+    assert "VND" not in r_neg_retake.answer
