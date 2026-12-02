@@ -71,3 +71,8 @@
 - Verification: 75 tests passed; `ruff check .` and `ruff format --check .` both passed.
 - Student manual review: @LePhanDucMan-pa must inspect the implementation, explain the fallback and logging
   behavior, and confirm all verification results before submission.
+
+## 2026-12-02 - Lab 8 Homework (@hdang-207)
+
+- **H1 (`parse_credits`):** Added 5 edge-case tests in `lab08/starter/tests/test_h1_parse_credits.py` (empty, zero, large int, Vietnamese, `None`) — 5 passed.
+- **H2 (OWASP LLM01):** Indirect prompt injection via retrieved docs is mitigated by the `"answer only from sources"` prompt, grounding check, and deterministic fee code.
