@@ -16,3 +16,12 @@
 | Case | Result | Severity | Bug report |
 |---|---|---|---|
 | | | | |
+
+## Exchange preparation
+
+- Local baseline after Part E: all 12 provided fixtures passed. This is the starter baseline.
+- Partner team, exchange date, and revision tested: pending.
+- Outgoing and incoming case files: pending.
+- Partner report and joint debrief: pending.
+
+For each observed failure, record the expected and actual behavior, severity, mitigation, and regression test. Use the bug report template and add a row to the failure catalogue.
