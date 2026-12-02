@@ -37,6 +37,15 @@ with st.sidebar:
             st.session_state.pending = ex
     st.caption("This is an AI assistant. Check important decisions with the Training Office.")
 
+def submit_feedback(request_id: str, rating: int, thanks: str) -> None:
+    # Handle the vote before Streamlit draws the message again.
+    if client.send_feedback(request_id, rating):
+        st.session_state.rated.add(request_id)
+        st.toast(thanks)
+    else:
+        st.toast("Could not save your feedback. Please try again.")
+
+
 # ---- history -------------------------------------------------------------------
 for i, m in enumerate(st.session_state.messages):
     with st.chat_message(m["role"]):
@@ -48,14 +57,14 @@ for i, m in enumerate(st.session_state.messages):
         rid = m.get("request_id")
         if rid and rid not in st.session_state.rated:
             c1, c2, _ = st.columns([1, 1, 6])
-            if c1.button("👍", key=f"up{i}"):
-                client.send_feedback(rid, 1)
-                st.session_state.rated.add(rid)
-                st.toast("Thanks for your feedback!")
-            if c2.button("👎", key=f"down{i}"):
-                client.send_feedback(rid, -1)
-                st.session_state.rated.add(rid)
-                st.toast("Thanks — we will look at this answer.")
+            c1.button(
+                "👍", key=f"up{i}", on_click=submit_feedback,
+                args=(rid, 1, "Thanks for your feedback!"),
+            )
+            c2.button(
+                "👎", key=f"down{i}", on_click=submit_feedback,
+                args=(rid, -1, "Thanks — we will look at this answer."),
+            )
 
 # ---- new question ----------------------------------------------------------------
 question = st.chat_input("Ask about fees, offices or the handbook…") or st.session_state.pop("pending", None)
