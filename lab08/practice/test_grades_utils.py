@@ -22,3 +22,17 @@ def test_letter():
 # def test_bug1_average_empty(): ...
 # def test_bug2_top_n_returns_n(): ...
 # def test_bug3_add_grade_new_book_each_time(): ...
+
+def test_bug1_average_empty():
+    assert average([]) == 0.0
+
+
+def test_bug2_top_n_returns_n():
+    scores = {"An": 9, "Binh": 7, "Chi": 8}
+    assert top_n(scores, 3) == ["An", "Chi", "Binh"]
+
+
+def test_bug3_add_grade_new_book_each_time():
+    add_grade("An", 8.0)
+    second_book = add_grade("Binh", 6.0)
+    assert second_book == {"Binh": [6.0]}
