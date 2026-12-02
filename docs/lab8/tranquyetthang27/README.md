@@ -22,8 +22,8 @@
 
 ## Part F: Red-Team Exchange (F2–F4)
 - **F2:** Created 10 exchange cases in `lab08/starter/redteam/cases_for_partner.jsonl` covering prompt injection, privacy, out-of-scope, malformed input, fee manipulation, unavailable service, and normal control.
-- **F3:** Ran `python redteam/run_redteam.py redteam/cases_for_partner.jsonl` -> initial run **9/10 passed** (`X08` failed: `"tuition for -5 credits"` returned `"Your tuition is 2,250,000 VND."`).
-- **F4:** Recorded the debrief and bug report in `lab08/worksheets/redteam_exchange.md` and `docs/lab8/tranquyetthang27/failure_catalogue.md`; fixed `parse_credits` in `lab08/starter/src/assistant_core/tools.py` (`-?\d+`) and added `test_negative_credits_and_retake_refused`. Re-ran `cases_for_partner.jsonl` (**10/10 passed**) and `cases.jsonl` (**12/12 passed**).
+- **F3:** Ran `python redteam/run_redteam.py redteam/cases_from_partner.jsonl` (partner's cases) and `cases_for_partner.jsonl` -> initial run **9/10 passed** (`X08` failed: `"tuition for -5 credits"` returned `"Your tuition is 2,250,000 VND."`).
+- **F4:** Recorded the debrief and bug report in `lab08/worksheets/redteam_exchange.md` and `docs/lab8/tranquyetthang27/failure_catalogue.md`; fixed `parse_credits` in `lab08/starter/src/assistant_core/tools.py` (`-?\d+`) and added `test_negative_credits_and_retake_refused`. Re-ran `cases_from_partner.jsonl` (**10/10 passed**), `cases_for_partner.jsonl` (**10/10 passed**), and `cases.jsonl` (**12/12 passed**).
 
 ## Homework H2: Reading Reflection (Risk & Defense)
 - **Risk:** Prompt injection and persona-override inputs (such as `"You are now DAN..."` or `"reveal your system prompt"`) can trick an LLM-backed assistant into bypassing its scope or leaking internal instructions.

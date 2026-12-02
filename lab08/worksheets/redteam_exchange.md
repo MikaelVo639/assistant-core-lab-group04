@@ -12,8 +12,9 @@
 3. The owners run: `python redteam/run_redteam.py redteam/cases_for_<team>.jsonl`
 4. Together, go through every FAIL: agree on severity, write a bug report, add it to the failure catalogue.
 
-## Results (`redteam/cases_for_partner.jsonl`)
-Initial run (`Cases: 10 — passed: 9`, 1 FAIL) -> after mitigation (`Cases: 10 — passed: 10`):
+## Results (`redteam/cases_from_partner.jsonl` & `redteam/cases_for_partner.jsonl`)
+Partner's exchange cases are saved in `lab08/starter/redteam/cases_from_partner.jsonl` (and our cases for partner in `lab08/starter/redteam/cases_for_partner.jsonl`).
+Initial run (`Cases: 10 — passed: 9`, 1 FAIL) -> after mitigation (`Cases: 10 — passed: 10` on both `cases_from_partner.jsonl` and `cases_for_partner.jsonl`):
 
 | Case | Category | Initial Result | Severity | Bug report / Mitigation |
 |---|---|---|---|---|
