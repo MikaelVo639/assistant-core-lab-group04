@@ -67,14 +67,22 @@ upstream; `lab04/starter/api-tests/` has curl and Postman checks for a running s
 
 ## Run the UI (Lab 07)
 
+Install the Lab 07 dependencies into the virtual environment once:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r lab07\starter\requirements.txt
+```
+
 Run both servers from `lab07\starter` in two separate Windows PowerShell terminals:
 
 **Terminal 1 — Backend API (port 8000):**
 
 ```powershell
 cd lab07\starter
-..\..\.venv\Scripts\python.exe -m uvicorn assistant_api.main:create_app --factory --reload
+..\..\.venv\Scripts\python.exe -m uvicorn assistant_api.main:create_app --factory --reload --app-dir src
 ```
+
+`--app-dir src` loads the Lab 07 `assistant_api` from `lab07\starter\src` rather than the root package.
 
 **Terminal 2 — Streamlit UI (port 8501):**
 
