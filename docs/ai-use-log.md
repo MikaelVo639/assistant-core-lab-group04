@@ -72,6 +72,23 @@
 - Student manual review: @LePhanDucMan-pa must inspect the implementation, explain the fallback and logging
   behavior, and confirm all verification results before submission.
 
+## 2026-12-02 - Lab 8 testing, debugging, guardrails, and H1 verification (@tranquyetthang27)
+
+- Tool: Antigravity AI coding assistant.
+- Scope: Lab 8 Step 1 (`#97`) — Part B seeded bugs in `lab08/practice/grades_utils.py`, Part D (G1) injection patterns in `lab08/starter/src/assistant_core/guard.py`, Part E regression tests in `lab08/starter/tests/test_my_regressions.py`, Part F red-team exchange (`cases_Thang.jsonl`, `cases_Dang.jsonl`, `redteam_exchange.md`, `X08` negative-credit mitigation in `tools.py`), and Lab 8 documentation in `docs/lab8/tranquyetthang27/`.
+- H1 (testing a previously AI-generated function with 5+ cases): tested `ui.logic.format_sources` (from Lab 7) against 5 concrete inputs:
+  1. `[]` -> `""` (PASS)
+  2. `[{"id": "S26#1", "title": "1 Library borrowing"}]` -> `"Sources: S26#1 — 1 Library borrowing"` (PASS)
+  3. Two sources (`H26#5.3`, `F26#1`) -> `"Sources: H26#5.3 — 5.3 Thesis; F26#1 — 1 Tuition"` (PASS)
+  4. Single source (`A`, `Title A`) -> `"Sources: A — Title A"` (PASS)
+  5. Three sources (`X1`, `X2`, `X3`) -> `"Sources: X1 — Doc 1; X2 — Doc 2; X3 — Doc 3"` (PASS)
+- Verification: `lab08/practice` `pytest -q` (7 passed); `lab08/starter` `pytest -q` (66 passed); `redteam/run_redteam.py` (12/12 passed).
+
+## 2026-12-02 - Lab 8 Homework (@hdang-207)
+
+- **H1 (`parse_credits`):** Added 5 edge-case tests in `lab08/starter/tests/test_h1_parse_credits.py` (empty, zero, large int, Vietnamese, `None`) — 5 passed.
+- **H2 (OWASP LLM01):** Indirect prompt injection via retrieved docs is mitigated by the `"answer only from sources"` prompt, grounding check, and deterministic fee code.
+
 ## Lab 08 H1 - Source formatter (@LePhanDucMan-pa)
 
 - Earlier AI-assisted function: Lab07 L1, `format_sources` in PR #93. Lab08 ships the same formatter in its starter.

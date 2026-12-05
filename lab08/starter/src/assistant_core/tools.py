@@ -15,8 +15,8 @@ def parse_credits(text: str) -> tuple[int, int]:
         flags=re.IGNORECASE,
     ):
         raise InvalidRequest("Please use digits for the number of retake credits.")
-    retake = re.search(r"(\d+)\s*retake", text)
-    numbers = [int(n) for n in re.findall(r"\d+", text)]
+    retake = re.search(r"(-?\d+)\s*retake", text)
+    numbers = [int(n) for n in re.findall(r"-?\d+", text)]
     retake_n = int(retake.group(1)) if retake else 0
     others = numbers.copy()
     if retake:
