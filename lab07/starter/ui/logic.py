@@ -21,22 +21,15 @@ def validate_input(text: str) -> str | None:
 
 def format_sources(sources: list[dict]) -> str:
     """'Sources: H26#5.3 — 5.3 Thesis registration' or '' if none."""
-    # TODO L1 (3 lines): return "" if there are no sources, otherwise
-    #   "Sources: " + "; ".join(f"{s['id']} — {s['title']}" for s in sources)
-    return "" if not sources else "Sources: " + "; ".join(f"{s['id']} — {s['title']}" for s in sources)
-    # raise NotImplementedError("L1")
+    if not sources:
+        return ""
+    return "Sources: " + "; ".join(f"{s['id']} — {s['title']}" for s in sources)
 
 
 def status_note(result: ChatResult) -> str | None:
     """A short note shown under the answer, explaining special situations."""
-    # TODO L2 (5 lines):
-    #   if result.escalate -> "I could not find this in the official documents. A staff member can help: Training Office, room I.101."
-    #   elif result.degraded -> "Shown directly from the source document (the AI helper was unavailable)."
-    #   else -> None
     if result.escalate:
         return "I could not find this in the official documents. A staff member can help: Training Office, room I.101."
-    elif result.degraded:
-        return "Shown directly from the source docutment (the AI helper was unavailable)."
-    else:
-        return None
-    # raise NotImplementedError("L2")
+    if result.degraded:
+        return "Shown directly from the source document (the AI helper was unavailable)."
+    return None
