@@ -17,3 +17,8 @@ Following the Google PAIR Guidebook principles on *Errors + Graceful Failure* an
 ## Dang
 
 From *Feedback + Control*, I applied immediate, non-intrusive feedback controls (`👍`/`👎` buttons with a persistent `✓ Feedback recorded` confirmation) so users know their rating was captured without cluttering the chat. From *Errors + Graceful Failure*, I would add a retry button next to backend-unreachable warnings so users can recover in one click instead of retyping their question.
+
+## Man
+
+I used graceful failure in L2 by explaining when the assistant cannot answer from the official documents and directing students to the Training Office in room I.101.
+I would add an optional reason after a thumbs-down so students can tell us whether an answer was incorrect, incomplete, or hard to understand.
