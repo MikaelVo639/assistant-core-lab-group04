@@ -75,7 +75,7 @@
 ## 2026-12-02 - Lab 8 testing, debugging, guardrails, and H1 verification (@tranquyetthang27)
 
 - Tool: Antigravity AI coding assistant.
-- Scope: Lab 8 Step 1 (`#97`) — Part B seeded bugs in `lab08/practice/grades_utils.py`, Part D (G1) injection patterns in `lab08/starter/src/assistant_core/guard.py`, Part E regression tests in `lab08/starter/tests/test_my_regressions.py`, Part F red-team exchange (`case_Thang.jsonl`, `case_Dang.jsonl`, `redteam_exchange.md`, `X08` negative-credit mitigation in `tools.py`), and Lab 8 documentation in `docs/lab8/tranquyetthang27/`.
+- Scope: Lab 8 Step 1 (`#97`) — Part B seeded bugs in `lab08/practice/grades_utils.py`, Part D (G1) injection patterns in `lab08/starter/src/assistant_core/guard.py`, Part E regression tests in `lab08/starter/tests/test_my_regressions.py`, Part F red-team exchange (`cases_Thang.jsonl`, `cases_Dang.jsonl`, `redteam_exchange.md`, `X08` negative-credit mitigation in `tools.py`), and Lab 8 documentation in `docs/lab8/tranquyetthang27/`.
 - H1 (testing a previously AI-generated function with 5+ cases): tested `ui.logic.format_sources` (from Lab 7) against 5 concrete inputs:
   1. `[]` -> `""` (PASS)
   2. `[{"id": "S26#1", "title": "1 Library borrowing"}]` -> `"Sources: S26#1 — 1 Library borrowing"` (PASS)
