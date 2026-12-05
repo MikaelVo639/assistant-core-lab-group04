@@ -15,9 +15,14 @@ def parse_credits(text: str) -> tuple[int, int]:
         flags=re.IGNORECASE,
     ):
         raise InvalidRequest("Please use digits for the number of retake credits.")
+    if re.search(r"\d[.,]\d", text):  # '18.5' or '1,000' would otherwise split into two numbers
+        raise InvalidRequest("Please give the number of credits as a whole number, e.g. 18.")
     retake = re.search(r"(-?\d+)\s*retake", text)
     numbers = [int(n) for n in re.findall(r"-?\d+", text)]
     retake_n = int(retake.group(1)) if retake else 0
+    credit = re.search(r"(-?\d+)\s*credits?\b", text, flags=re.IGNORECASE)
+    if credit:  # prefer the number next to 'credits' over e.g. 'semester 2'
+        return int(credit.group(1)), retake_n
     others = numbers.copy()
     if retake:
         others.remove(retake_n)
