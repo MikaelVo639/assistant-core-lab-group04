@@ -88,3 +88,10 @@
 
 - **H1 (`parse_credits`):** Added 5 edge-case tests in `lab08/starter/tests/test_h1_parse_credits.py` (empty, zero, large int, Vietnamese, `None`) — 5 passed.
 - **H2 (OWASP LLM01):** Indirect prompt injection via retrieved docs is mitigated by the `"answer only from sources"` prompt, grounding check, and deterministic fee code.
+
+## Lab 08 H1 - Source formatter (@LePhanDucMan-pa)
+
+- Earlier AI-assisted function: Lab07 L1, `format_sources` in PR #93. Lab08 ships the same formatter in its starter.
+- Codex added five pytest cases for an empty list, a zero-valued source ID, 1,000 citations, a Vietnamese title, and an invalid string input.
+- Before the fix, four passed and the wrong-type case failed because an empty string was silently treated as a list with no citations. The formatter now raises TypeError for non-list inputs.
+- Verification: all 71 Lab08 starter tests passed, including the five H1 cases.

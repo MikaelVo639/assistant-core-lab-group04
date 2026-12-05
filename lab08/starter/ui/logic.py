@@ -28,6 +28,8 @@ def validate_input(text: str) -> str | None:
 
 def format_sources(sources: list[dict]) -> str:
     """'Sources: H26#5.3 — 5.3 Thesis registration' or '' if none."""
+    if not isinstance(sources, list):
+        raise TypeError("sources must be a list")
     if not sources:
         return ""
     return "Sources: " + "; ".join(f"{s['id']} — {s['title']}" for s in sources)
