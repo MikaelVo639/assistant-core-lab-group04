@@ -83,3 +83,8 @@
   4. Single source (`A`, `Title A`) -> `"Sources: A — Title A"` (PASS)
   5. Three sources (`X1`, `X2`, `X3`) -> `"Sources: X1 — Doc 1; X2 — Doc 2; X3 — Doc 3"` (PASS)
 - Verification: `lab08/practice` `pytest -q` (7 passed); `lab08/starter` `pytest -q` (66 passed); `redteam/run_redteam.py` (12/12 passed).
+
+## 2026-12-02 - Lab 8 Homework (@hdang-207)
+
+- **H1 (`parse_credits`):** Added 5 edge-case tests in `lab08/starter/tests/test_h1_parse_credits.py` (empty, zero, large int, Vietnamese, `None`) — 5 passed.
+- **H2 (OWASP LLM01):** Indirect prompt injection via retrieved docs is mitigated by the `"answer only from sources"` prompt, grounding check, and deterministic fee code.
