@@ -95,3 +95,14 @@
 - Codex added five pytest cases for an empty list, a zero-valued source ID, 1,000 citations, a Vietnamese title, and an invalid string input.
 - Before the fix, four passed and the wrong-type case failed because an empty string was silently treated as a list with no citations. The formatter now raises TypeError for non-list inputs.
 - Verification: all 71 Lab08 starter tests passed, including the five H1 cases.
+
+## 2026-12-05 - Lab 8 Part E regressions and H1 (@Rokieroo)
+
+- Tool: Claude Code.
+- Scope: Lab 8 Step 1 (`#95`) — three Part E regressions in `lab08/starter/tests/test_my_regressions.py` with fixes in
+  `tools.py` (`parse_credits`) and `guard.py` (`INJECTION_PATTERNS`), recorded in `docs/lab8/Rokieroo/failure_catalogue.md`.
+- Each regression test was run on the old code first and failed (3 failed), then passed after the fix.
+- H1: tested the AI-assisted Lab 7 L2 function `ui.logic.status_note` with 5 cases in
+  `lab08/starter/tests/test_h1_status_note.py` (normal → no note, escalate → Training Office I.101, degraded → source
+  note, escalate + degraded → escalation wins, failed request → no note). All 5 passed on the existing code; no change needed.
+- Verification: `lab08/practice` `pytest -q` (7 passed); `lab08/starter` `pytest -q` (91 passed); `redteam/run_redteam.py` (12/12 PASS).
