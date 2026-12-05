@@ -17,6 +17,8 @@ def average(scores: list[float]) -> float:
 
 def top_n(scores: dict[str, float], n: int) -> list[str]:
     """Names of the n best students, best first (ties: alphabetical)."""
+    if n <= 0:
+        return []
     ranked = sorted(scores, key=lambda name: (-scores[name], name))
     return ranked[:n]
 
