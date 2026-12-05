@@ -13,3 +13,7 @@ Following the Google PAIR Guidebook on *Feedback + Control* and *Errors + Gracef
 ## Thinh
 
 Following the Google PAIR Guidebook principles on *Errors + Graceful Failure* and *Feedback + Control*, the UI translates backend failures, empty inputs, and low-confidence abstentions into plain-language guidance (`Training Office, room I.101`) and surfaces immediate persistent `✓ Feedback recorded` confirmation only when `👍`/`👎` delivery succeeds. Next, I would add an optional one-click query refinement or feedback comment box after `👎` votes and abstentions so users can clarify what was missing or steer the next retrieval directly.
+
+## Dang
+
+From *Feedback + Control*, I applied immediate, non-intrusive feedback controls (`👍`/`👎` buttons with a persistent `✓ Feedback recorded` confirmation) so users know their rating was captured without cluttering the chat. From *Errors + Graceful Failure*, I would add a retry button next to backend-unreachable warnings so users can recover in one click instead of retyping their question.
