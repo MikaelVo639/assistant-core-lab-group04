@@ -22,3 +22,7 @@ From *Feedback + Control*, I applied immediate, non-intrusive feedback controls 
 
 I used graceful failure in L2 by explaining when the assistant cannot answer from the official documents and directing students to the Training Office in room I.101.
 I would add an optional reason after a thumbs-down so students can tell us whether an answer was incorrect, incomplete, or hard to understand.
+
+## Dat
+
+From *Errors + Graceful Failure*, I used plain-language escalation notes (directing unanswered questions to the Training Office, room I.101) and replaced raw HTTP errors with a clear backend-unreachable message. From *Feedback + Control*, I would add a shorter health-check timeout with a one-click retry action so students do not wait 10–15 seconds to learn the backend is down and can resend their question without retyping.

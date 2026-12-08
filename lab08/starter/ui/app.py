@@ -37,6 +37,7 @@ with st.sidebar:
             st.session_state.pending = ex
     st.caption("This is an AI assistant. Check important decisions with the Training Office.")
 
+
 def submit_feedback(request_id: str, rating: int, thanks: str) -> None:
     # Handle the vote before Streamlit draws the message again.
     if client.send_feedback(request_id, rating):
@@ -58,11 +59,15 @@ for i, m in enumerate(st.session_state.messages):
         if rid and rid not in st.session_state.rated:
             c1, c2, _ = st.columns([1, 1, 6])
             c1.button(
-                "👍", key=f"up{i}", on_click=submit_feedback,
+                "👍",
+                key=f"up{i}",
+                on_click=submit_feedback,
                 args=(rid, 1, "Thanks for your feedback!"),
             )
             c2.button(
-                "👎", key=f"down{i}", on_click=submit_feedback,
+                "👎",
+                key=f"down{i}",
+                on_click=submit_feedback,
                 args=(rid, -1, "Thanks — we will look at this answer."),
             )
 

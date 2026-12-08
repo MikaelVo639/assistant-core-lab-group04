@@ -1,5 +1,4 @@
 import pytest
-
 from ui.logic import format_sources
 
 
