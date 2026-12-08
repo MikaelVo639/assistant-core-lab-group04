@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        lab: ["lab04", "lab05", "lab06"]
+        lab: ["lab04", "lab05", "lab06", "lab07"]
         python-version: ["3.10", "3.12"]
     defaults:
       run:
@@ -71,11 +71,19 @@ jobs:
 
       - name: Run Ruff check
         run: |
-          ruff check src tests ../practice
+          if [ -d ui ]; then
+            ruff check src tests ui ../practice
+          else
+            ruff check src tests ../practice
+          fi
 
       - name: Run Ruff format check
         run: |
-          ruff format --check src tests ../practice
+          if [ -d ui ]; then
+            ruff format --check src tests ui ../practice
+          else
+            ruff format --check src tests ../practice
+          fi
 
       - name: Test practice exercises
         run: |
