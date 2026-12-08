@@ -27,7 +27,7 @@ class AssistantClient:
         timeout_s: float = 20.0,
         transport: httpx.BaseTransport | None = None,
     ):
-        self._http = httpx.Client(base_url=base_url, timeout=timeout_s, transport=transport)
+        self._http = httpx.Client(base_url=base_url, timeout=timeout_s, transport=transport, trust_env=False)
 
     def ask(self, message: str, session_id: str) -> ChatResult:
         try:
